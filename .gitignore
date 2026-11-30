@@ -1,0 +1,43 @@
+# Dados privados e estado local
+state.json
+state.tmp
+FernandoAI/
+FernandoAI-Workspace/
+capturas/
+ecra_*.png
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Credenciais e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+config.local.json
+
+# Ficheiros gerados
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+logs/
+*.log
+*.zip
+*.7z
+*.rar
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+.DS_Store
+Thumbs.db
