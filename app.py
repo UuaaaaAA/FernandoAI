@@ -418,7 +418,7 @@ class FernandoAI:
             file.write_text(content, encoding="utf-8")
             if file.read_text(encoding="utf-8") != content:
                 return "ERRO: o conteúdo gravado não corresponde ao original."
-            return f"Guardado e verificado: {file.relative_to(workspace)} ({len(content)} caracteres)."
+            return f"Guardado e verificado: {file.relative_to(workspace.resolve(strict=True))} ({len(content)} caracteres)."
         if name == "run_command":
             argv = args["argv"]
             if not isinstance(argv, list) or not argv or len(argv) > 30 or any(not isinstance(a, str) or len(a) > 500 for a in argv):

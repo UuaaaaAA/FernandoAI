@@ -77,7 +77,7 @@ class SafetyTests(unittest.TestCase):
 
     def test_inside_workspace(self):
         with tempfile.TemporaryDirectory() as folder:
-            self.assertEqual(safe_path(Path(folder), "sub/file.txt"), Path(folder) / "sub" / "file.txt")
+            self.assertEqual(safe_path(Path(folder), "sub/file.txt"), (Path(folder) / "sub" / "file.txt").resolve())
 
     def test_escape_blocked(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -86,7 +86,7 @@ class SafetyTests(unittest.TestCase):
 
     def test_absolute_inside_allowed(self):
         with tempfile.TemporaryDirectory() as folder:
-            self.assertEqual(safe_path(Path(folder), str(Path(folder) / "test.txt")), Path(folder) / "test.txt")
+            self.assertEqual(safe_path(Path(folder), str(Path(folder) / "test.txt")), (Path(folder) / "test.txt").resolve())
 
     def test_absolute_outside_blocked(self):
         with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as outside:
@@ -122,6 +122,7 @@ class SafetyTests(unittest.TestCase):
             fake.request_approval = lambda _: True
             text = FernandoAI.act(fake, "write_file", {"path": "teste.txt", "content": "Olá mundo"}, Path(folder))
             self.assertIn("verificado", text)
+            self.assertIn("teste.txt", text)
             self.assertEqual((Path(folder) / "teste.txt").read_text(encoding="utf-8"), "Olá mundo")
 
     def test_empty_answer_gets_retry(self):
